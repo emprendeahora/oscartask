@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestión de actividades de Oscar Solano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TEMA
+   ============================================================ */
+:root{
+  --bg:#FFFFFF;
+  --sutil:#F7F7F9;
+  --panel:#FFFFFF;
+  --tinta:#17181C;
+  --suave:#5C606B;
+  --tenue:#8D919C;
+  --borde:#E5E6EB;
+  --borde-2:#D3D5DC;
+  --acento:#2B2E36;
+  --acento-txt:#FFFFFF;
+  --sombra:0 1px 2px rgba(23,24,28,.05);
+
+  --backlog-bg:#EFEAF7;   --backlog-fg:#584A7D;
+  --proceso-bg:#FDF0DC;   --proceso-fg:#8A5E17;
+  --hecho-bg:#E0F0E4;     --hecho-fg:#2F6742;
+  --alerta-bg:#FBE3E3;    --alerta-fg:#8E3838;
+  --aviso-bg:#FDF0DC;     --aviso-fg:#8A5E17;
+  --calma-bg:#E6EEF6;     --calma-fg:#3B5C7A;
+  --neutro-bg:#F1F2F5;    --neutro-fg:#5C606B;
+
+  --radio:10px;
+}
+body[data-tema="oscuro"]{
+  --bg:#131417;
+  --sutil:#1A1C20;
+  --panel:#1E2024;
+  --tinta:#EDEEF1;
+  --suave:#A3A8B2;
+  --tenue:#7C818C;
+  --borde:#2B2E34;
+  --borde-2:#3A3E46;
+  --acento:#EDEEF1;
+  --acento-txt:#17181C;
+  --sombra:none;
+
+  --backlog-bg:#332C48;   --backlog-fg:#CDC0EE;
+  --proceso-bg:#44341B;   --proceso-fg:#F2CA8C;
+  --hecho-bg:#1F3A2B;     --hecho-fg:#A8DABA;
+  --alerta-bg:#472B2B;    --alerta-fg:#F0B3B3;
+  --aviso-bg:#44341B;     --aviso-fg:#F2CA8C;
+  --calma-bg:#26333F;     --calma-fg:#AFC9DE;
+  --neutro-bg:#25282D;    --neutro-fg:#A3A8B2;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);color:var(--tinta);
+  font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  transition:background .18s ease,color .18s ease;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ============================================================
+   ESTRUCTURA
+   ============================================================ */
+.app{display:grid;grid-template-columns:250px 1fr;height:100vh;overflow:hidden}
+.app[hidden]{display:none}
+
+.lateral{
+  background:var(--sutil);border-right:1px solid var(--borde);
+  display:flex;flex-direction:column;padding:24px 18px;gap:26px;overflow-y:auto;
+}
+.marca{font-size:19px;font-weight:600;letter-spacing:-.4px;line-height:1.25}
+.marca span{display:block;font-size:13px;font-weight:400;color:var(--tenue);margin-top:4px;letter-spacing:0}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button{
+  text-align:left;padding:10px 12px;border-radius:8px;font-size:15.5px;font-weight:500;
+  color:var(--suave);display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.nav button:hover{background:var(--panel);color:var(--tinta)}
+.nav button[aria-current="true"]{background:var(--acento);color:var(--acento-txt)}
+.nav .conteo{font-size:13px;opacity:.75;font-weight:400}
+.lateral-pie{margin-top:auto;display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--tenue)}
+.lateral-pie button{text-align:left;color:var(--suave);font-size:13.5px;font-weight:500}
+.lateral-pie button:hover{color:var(--tinta)}
+.interruptor{
+  display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid var(--borde-2);
+  border-radius:8px;background:var(--panel);font-size:14px;font-weight:500;color:var(--tinta);width:100%;
+}
+
+.principal{display:flex;flex-direction:column;overflow:hidden}
+.barra{background:var(--bg);border-bottom:1px solid var(--borde);padding:20px 26px 0;flex-shrink:0}
+.barra-fila{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:25px;font-weight:600;letter-spacing:-.6px;line-height:1.2}
+.h1-sub{font-size:14px;color:var(--tenue);margin-top:2px}
+.crece{flex:1}
+
+input[type=text],input[type=email],input[type=date],input[type=url],input[type=password],select,textarea{
+  padding:10px 12px;border:1px solid var(--borde-2);border-radius:8px;
+  background:var(--panel);color:var(--tinta);font-size:15px;
+}
+select.filtro{max-width:210px}
+#busca{min-width:200px}
+textarea{resize:vertical;min-height:78px;width:100%}
+
+.btn{padding:10px 16px;border-radius:8px;font-weight:600;font-size:14.5px;border:1px solid transparent;white-space:nowrap}
+.btn-primario{background:var(--acento);color:var(--acento-txt)}
+.btn-primario:hover{opacity:.88}
+.btn-plano{border-color:var(--borde-2);background:var(--panel)}
+.btn-plano:hover{background:var(--sutil)}
+.btn-riesgo{background:var(--alerta-bg);color:var(--alerta-fg)}
+
+.foco{display:flex;border-top:1px solid var(--borde);margin:16px -26px 0;padding:0 26px}
+.foco button{
+  flex:1;text-align:left;padding:14px 16px;border-right:1px solid var(--borde);
+  border-bottom:3px solid transparent;min-width:126px;
+}
+.foco button:first-child{padding-left:0}
+.foco button:last-child{border-right:none}
+.foco button:hover{background:var(--sutil)}
+.foco button[aria-pressed="true"]{border-bottom-color:var(--tinta);background:var(--sutil)}
+.foco .cifra{font-size:28px;font-weight:600;line-height:1;letter-spacing:-1px}
+.foco .etiqueta{font-size:13px;color:var(--tenue);margin-top:6px}
+.foco .alto{color:var(--alerta-fg)}
+
+/* ============================================================
+   TABLERO
+   ============================================================ */
+.lienzo{flex:1;overflow:auto;padding:22px 26px 120px}
+.columnas{display:grid;grid-template-columns:repeat(3,minmax(280px,1fr));gap:16px;align-items:start}
+.columna{background:var(--sutil);border:1px solid var(--borde);border-radius:14px;display:flex;flex-direction:column}
+.columna.recibiendo{border-color:var(--tinta)}
+.col-cab{padding:14px 15px 12px;display:flex;align-items:center;gap:10px}
+.col-nombre{font-size:14px;font-weight:600;padding:4px 12px;border-radius:20px}
+.columna[data-estado="Backlog"] .col-nombre{background:var(--backlog-bg);color:var(--backlog-fg)}
+.columna[data-estado="En proceso"] .col-nombre{background:var(--proceso-bg);color:var(--proceso-fg)}
+.columna[data-estado="Hecho"] .col-nombre{background:var(--hecho-bg);color:var(--hecho-fg)}
+.col-conteo{font-size:14px;color:var(--tenue);font-weight:500}
+.col-cuerpo{padding:0 12px;display:flex;flex-direction:column;gap:11px;min-height:90px}
+.col-pie{padding:12px}
+.col-pie button{
+  width:100%;padding:11px;border:1px dashed var(--borde-2);border-radius:9px;
+  color:var(--tenue);font-size:14.5px;font-weight:500;
+}
+.col-pie button:hover{border-color:var(--tinta);color:var(--tinta);background:var(--panel)}
+
+.tarjeta{
+  background:var(--panel);border:1px solid var(--borde);border-left:4px solid var(--borde-2);
+  border-radius:var(--radio);padding:14px 15px;cursor:grab;display:flex;flex-direction:column;gap:9px;
+  box-shadow:var(--sombra);
+}
+.tarjeta:hover{border-color:var(--borde-2)}
+.tarjeta.arrastrando{opacity:.35}
+.tarjeta.enfocada{outline:2px solid var(--proceso-fg);outline-offset:1px}
+.t-proyecto{font-size:13px;color:var(--tenue);font-weight:500}
+.t-titulo{font-weight:600;font-size:17px;line-height:1.35;letter-spacing:-.2px}
+.t-desc{font-size:14.5px;color:var(--suave);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.t-meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{font-size:13px;font-weight:500;border-radius:20px;padding:3px 11px;background:var(--neutro-bg);color:var(--neutro-fg)}
+.chip.alerta{background:var(--alerta-bg);color:var(--alerta-fg)}
+.chip.aviso{background:var(--aviso-bg);color:var(--aviso-fg)}
+.chip.calma{background:var(--calma-bg);color:var(--calma-fg)}
+.chip.hecho{background:var(--hecho-bg);color:var(--hecho-fg)}
+a.chip{text-decoration:none}
+.t-pie{display:flex;align-items:center;gap:9px;border-top:1px solid var(--borde);padding-top:10px}
+.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;flex-shrink:0;color:#2B2E36}
+.avatar.vacio{background:var(--sutil);color:var(--tenue);border:1px dashed var(--borde-2)}
+.t-persona{font-size:14px;color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.btn-foco{font-size:13px;font-weight:600;color:var(--proceso-fg);background:var(--proceso-bg);padding:4px 11px;border-radius:20px}
+
+/* ============================================================
+   FICHAS
+   ============================================================ */
+.panel{max-width:1000px}
+.grupo-cuenta{margin-bottom:30px}
+.grupo-cuenta h2{font-size:17px;font-weight:600;margin-bottom:12px;letter-spacing:-.2px}
+.rejilla{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.ficha{background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:18px;box-shadow:var(--sombra)}
+.ficha h3{font-size:17px;font-weight:600;letter-spacing:-.2px}
+.ficha p{font-size:14px;color:var(--suave);margin-top:4px;word-break:break-word}
+.ficha-cab{display:flex;gap:12px;align-items:flex-start}
+.ficha-acciones{display:flex;gap:14px;margin-top:15px;padding-top:14px;border-top:1px solid var(--borde)}
+.ficha-acciones button{font-size:14px;font-weight:600;color:var(--suave)}
+.ficha-acciones button:hover{color:var(--tinta)}
+.ficha-acciones button.riesgo{color:var(--alerta-fg)}
+.progreso{height:7px;background:var(--sutil);border-radius:4px;overflow:hidden;margin-top:14px}
+.progreso i{display:block;height:100%;background:var(--hecho-fg);opacity:.75}
+
+.vacio{border:1px dashed var(--borde-2);border-radius:14px;padding:44px 28px;text-align:center;max-width:520px}
+.vacio h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.vacio p{color:var(--suave);font-size:15px;margin-bottom:20px}
+
+/* ============================================================
+   POMODORO
+   ============================================================ */
+.pomodoro{
+  position:fixed;right:24px;bottom:24px;width:290px;z-index:60;
+  background:var(--panel);border:1px solid var(--borde-2);border-radius:16px;
+  padding:18px;box-shadow:0 8px 30px rgba(23,24,28,.16);
+}
+body[data-tema="oscuro"] .pomodoro{box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.pomodoro[hidden]{display:none}
+.pomo-cab{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pomo-fase{font-size:13px;font-weight:600;padding:3px 11px;border-radius:20px}
+.pomo-fase[data-fase="foco"]{background:var(--proceso-bg);color:var(--proceso-fg)}
+.pomo-fase[data-fase="corto"]{background:var(--hecho-bg);color:var(--hecho-fg)}
+.pomo-fase[data-fase="largo"]{background:var(--calma-bg);color:var(--calma-fg)}
+.pomo-cerrar{margin-left:auto;color:var(--tenue);font-size:20px;line-height:1;padding:0 4px}
+.pomo-tarea{font-size:14.5px;font-weight:500;line-height:1.4;color:var(--suave);margin-bottom:10px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pomo-reloj{font-size:46px;font-weight:600;letter-spacing:-2px;line-height:1;text-align:center;margin:6px 0 12px}
+.pomo-barra{height:6px;background:var(--sutil);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.pomo-barra i{display:block;height:100%;background:var(--tinta);opacity:.7;transition:width 1s linear}
+.pomo-acciones{display:flex;gap:8px}
+.pomo-acciones button{flex:1;padding:9px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid var(--borde-2)}
+.pomo-acciones .principalb{background:var(--acento);color:var(--acento-txt);border-color:transparent}
+.pomo-ciclos{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.pomo-ciclos i{width:9px;height:9px;border-radius:50%;background:var(--borde-2)}
+.pomo-ciclos i.lleno{background:var(--proceso-fg)}
+
+/* ============================================================
+   CONEXIÓN, MODAL Y AVISOS
+   ============================================================ */
+.pantalla{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:90;padding:24px;overflow-y:auto}
+.pantalla[hidden]{display:none}
+.tarjeta-conexion{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--borde);border-radius:16px;padding:30px}
+.tarjeta-conexion h2{font-size:23px;font-weight:600;letter-spacing:-.5px;margin-bottom:8px}
+.tarjeta-conexion .intro{color:var(--suave);font-size:15px;margin-bottom:22px}
+.tarjeta-conexion .campo{margin-bottom:16px}
+.tarjeta-conexion input{width:100%}
+.error-conexion{background:var(--alerta-bg);color:var(--alerta-fg);padding:12px 14px;border-radius:8px;font-size:14px;margin-bottom:18px}
+.error-conexion[hidden]{display:none}
+.pasos{font-size:13.5px;color:var(--tenue);margin-top:22px;padding-top:18px;border-top:1px solid var(--borde);line-height:1.7}
+
+.velo{position:fixed;inset:0;background:rgba(20,21,25,.5);display:grid;place-items:center;padding:18px;z-index:95}
+.velo[hidden]{display:none}
+.modal{background:var(--panel);border-radius:16px;width:100%;max-width:600px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-cab{padding:20px 24px;border-bottom:1px solid var(--borde);display:flex;align-items:center;gap:12px}
+.modal-cab h2{font-size:19px;font-weight:600;letter-spacing:-.3px;flex:1}
+.modal-cuerpo{padding:22px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.modal-pie{padding:16px 24px;border-top:1px solid var(--borde);display:flex;gap:10px;align-items:center;background:var(--sutil);flex-wrap:wrap}
+.cerrar{font-size:24px;color:var(--tenue);line-height:1;padding:0 6px}
+label{display:block;font-size:13.5px;font-weight:600;color:var(--suave);margin-bottom:6px}
+.campo input,.campo select{width:100%}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ayuda{font-size:13px;color:var(--tenue);margin-top:6px}
+.casilla{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
+.casilla input{width:18px;height:18px}
+
+.aviso{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:99;
+  background:var(--acento);color:var(--acento-txt);padding:12px 20px;border-radius:10px;
+  font-size:14.5px;font-weight:500;max-width:82vw;box-shadow:0 8px 26px rgba(23,24,28,.22);
+}
+.aviso.error{background:var(--alerta-bg);color:var(--alerta-fg)}
+.aviso[hidden]{display:none}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .lateral{flex-direction:row;align-items:center;padding:12px 16px;gap:14px;overflow-x:auto}
+  .marca span,.lateral-pie{display:none}
+  .nav{flex-direction:row}
+  .barra,.lienzo{padding-left:16px;padding-right:16px}
+  .foco{margin:14px -16px 0;padding:0 16px;overflow-x:auto}
+  .columnas{grid-template-columns:1fr}
+  .par{grid-template-columns:1fr}
+  .pomodoro{right:12px;left:12px;bottom:12px;width:auto}
+}
+</style>
+</head>
+<body data-tema="claro">
+
+<!-- Pantalla de conexión -->
+<div class="pantalla" id="pantallaConexion" hidden>
+  <div class="tarjeta-conexion">
+    <h2>Conectar con tu backend</h2>
+    <p class="intro">Este tablero guarda todo en tu propia hoja de Google. Pega la dirección
+      de tu aplicación web de Apps Script y la clave de acceso. Quedan guardadas solo en este
+      navegador, nunca en el código publicado.</p>
+
+    <div class="error-conexion" id="errorConexion" hidden></div>
+
+    <div class="campo">
+      <label for="cfgUrl">Dirección de la API</label>
+      <input type="url" id="cfgUrl" placeholder="https://script.google.com/macros/s/…/exec">
+    </div>
+    <div class="campo">
+      <label for="cfgToken">Clave de acceso</label>
+      <input type="password" id="cfgToken" placeholder="La que devuelve generarToken()">
+    </div>
+    <button class="btn btn-primario" id="btnConectar" style="width:100%">Conectar</button>
+
+    <div class="pasos">
+      En el editor de Apps Script: ejecuta <b>instalar()</b>, luego <b>verToken()</b> y copia la clave
+      de los Registros. La implementación debe estar publicada como aplicación web, ejecutándose
+      como tú y con acceso para cualquier usuario.
+    </div>
+  </div>
+</div>
+
+<!-- Pantalla de carga -->
+<div class="pantalla" id="cargando" hidden>
+  <div style="text-align:center">
+    <strong style="font-size:19px;font-weight:600">Abriendo el tablero</strong>
+    <p style="color:var(--tenue)">Leyendo cuentas, proyectos y actividades.</p>
+  </div>
+</div>
+
+<!-- Aplicación -->
+<div class="app" id="app" hidden>
+  <aside class="lateral">
+    <div class="marca">Gestión de actividades<span>Oscar Solano</span></div>
+    <nav class="nav" id="nav">
+      <button data-vista="tablero" aria-current="true">Tablero</button>
+      <button data-vista="proyectos">Proyectos <span class="conteo" id="nProyectos">0</span></button>
+      <button data-vista="responsables">Responsables <span class="conteo" id="nResponsables">0</span></button>
+    </nav>
+    <div class="lateral-pie">
+      <button class="interruptor" id="btnTema">Modo oscuro</button>
+      <button id="verHoja">Abrir la hoja de datos</button>
+      <button id="btnConexion">Cambiar conexión</button>
+    </div>
+  </aside>
+
+  <main class="principal">
+    <header class="barra">
+      <div class="barra-fila">
+        <div>
+          <h1 id="tituloVista">Gestión de actividades de Oscar Solano</h1>
+          <div class="h1-sub" id="subtituloVista">Arrastra una tarjeta para cambiar su estado.</div>
+        </div>
+        <div class="crece"></div>
+        <input type="text" id="busca" placeholder="Buscar actividad…" aria-label="Buscar actividad">
+        <select class="filtro" id="filtroCuenta" aria-label="Filtrar por cuenta"></select>
+        <select class="filtro" id="filtroProyecto" aria-label="Filtrar por proyecto"></select>
+        <select class="filtro" id="filtroResponsable" aria-label="Filtrar por responsable"></select>
+        <button class="btn btn-primario" id="btnPrincipal">Nueva actividad</button>
+      </div>
+      <div class="foco" id="foco"></div>
+    </header>
+    <div class="lienzo" id="lienzo"></div>
+  </main>
+</div>
+
+<aside class="pomodoro" id="pomodoro" hidden aria-live="polite">
+  <div class="pomo-cab">
+    <span class="pomo-fase" id="pomoFase" data-fase="foco">Foco</span>
+    <button class="pomo-cerrar" id="pomoCerrar" aria-label="Cerrar pomodoro">&times;</button>
+  </div>
+  <div class="pomo-tarea" id="pomoTarea"></div>
+  <div class="pomo-reloj" id="pomoReloj">25:00</div>
+  <div class="pomo-barra"><i id="pomoBarra" style="width:0%"></i></div>
+  <div class="pomo-acciones">
+    <button class="principalb" id="pomoIniciar">Iniciar</button>
+    <button id="pomoSaltar">Saltar</button>
+  </div>
+  <div class="pomo-ciclos" id="pomoCiclos"></div>
+</aside>
+
+<div class="velo" id="velo" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-cab">
+      <h2 id="modalTitulo">Actividad</h2>
+      <button class="cerrar" id="btnCerrar" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="modal-cuerpo" id="modalCuerpo"></div>
+    <div class="modal-pie" id="modalPie"></div>
+  </div>
+</div>
+
+<div class="aviso" id="aviso" hidden role="status"></div>
+
+<script>
+/* ============================================================
+   CONEXIÓN CON EL BACKEND (Apps Script)
+   ============================================================ */
+var CFG = { url:'', token:'' };
+
+function leerCFG(){
+  try{
+    CFG.url = localStorage.getItem('gaUrl') || '';
+    CFG.token = localStorage.getItem('gaToken') || '';
+  }catch(e){}
+}
+function escribirCFG(url, token){
+  CFG.url = url; CFG.token = token;
+  try{ localStorage.setItem('gaUrl', url); localStorage.setItem('gaToken', token); }catch(e){}
+}
+
+/**
+ * Llama a la API. Usa Content-Type text/plain a propósito: así el navegador
+ * no dispara una petición OPTIONS previa, que Apps Script no sabe responder.
+ */
+function api(accion, datos){
+  return fetch(CFG.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ token: CFG.token, accion: accion, datos: datos || {} }),
+    redirect: 'follow'
+  }).then(function(r){
+    if (!r.ok) throw new Error('El servidor respondió con el código ' + r.status + '.');
+    return r.text();
+  }).then(function(txt){
+    var j;
+    try { j = JSON.parse(txt); }
+    catch(e){ throw new Error('La respuesta no es válida. Revisa que la implementación tenga acceso para cualquier usuario.'); }
+    if (!j.ok) throw new Error(j.error || 'Error del servidor.');
+    return j.datos;
+  });
+}
+
+/* ============================================================
+   ESTADO GENERAL
+   ============================================================ */
+var D = { estados: [], responsables: [], proyectos: [], tareas: [], hoy: '', urlHoja: '' };
+var vista = 'tablero';
+var filtros = { cuenta:'todas', proyecto:'todos', responsable:'todos', texto:'', foco:'' };
+var arrastrando = null;
+
+var COLORES = [
+  ['#D6D8DD','Gris claro'], ['#BCBFC6','Gris medio'], ['#A2A6AE','Gris'], ['#888D97','Grafito'],
+  ['#DCD2EC','Lavanda'],    ['#CFE6D8','Menta'],      ['#EFDFCB','Arena'],  ['#CFE0EE','Cielo']
+];
+
+/* ============================================================
+   TEMA
+   ============================================================ */
+function aplicarTema(t){
+  document.body.dataset.tema = t;
+  document.getElementById('btnTema').textContent = t === 'oscuro' ? 'Modo claro' : 'Modo oscuro';
+  try{ localStorage.setItem('gaTema', t); }catch(e){}
+}
+(function(){
+  var t = 'claro';
+  try{ t = localStorage.getItem('gaTema') || 'claro'; }catch(e){}
+  aplicarTema(t);
+})();
+
+/* ============================================================
+   ARRANQUE
+   ============================================================ */
+function arrancar(){
+  leerCFG();
+  if (!CFG.url || !CFG.token) return mostrarConexion();
+  conectar();
+}
+
+function mostrarConexion(mensaje){
+  document.getElementById('app').hidden = true;
+  document.getElementById('cargando').hidden = true;
+  document.getElementById('pantallaConexion').hidden = false;
+  document.getElementById('cfgUrl').value = CFG.url;
+  document.getElementById('cfgToken').value = CFG.token;
+  var err = document.getElementById('errorConexion');
+  if (mensaje){ err.textContent = mensaje; err.hidden = false; } else { err.hidden = true; }
+}
+
+function conectar(){
+  document.getElementById('pantallaConexion').hidden = true;
+  document.getElementById('cargando').hidden = false;
+  api('cargar').then(function(res){
+    D = res;
+    document.getElementById('cargando').hidden = true;
+    document.getElementById('app').hidden = false;
+    dibujar();
+  }).catch(function(err){
+    mostrarConexion(err.message);
+  });
+}
+
+function recargar(cb){
+  return api('cargar').then(function(res){
+    D = res; dibujar(); if (cb) cb();
+  }).catch(fallo);
+}
+
+function fallo(err){ avisar(err.message || 'Ocurrió un error inesperado.', true); }
+
+document.getElementById('btnConectar').addEventListener('click', function(){
+  var url = document.getElementById('cfgUrl').value.trim();
+  var token = document.getElementById('cfgToken').value.trim();
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)){
+    return mostrarConexion('La dirección debe ser la URL /exec de tu aplicación web de Apps Script.');
+  }
+  if (!token) return mostrarConexion('Falta la clave de acceso.');
+  escribirCFG(url, token);
+  conectar();
+});
+document.getElementById('btnConexion').addEventListener('click', function(){ mostrarConexion(); });
+
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+function escapar(t){
+  return String(t == null ? '' : t)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function porId(lista,id){ for(var i=0;i<lista.length;i++){ if(lista[i].id===id) return lista[i]; } return null; }
+function iniciales(nombre){
+  var p = String(nombre||'').trim().split(/\s+/);
+  return ((p[0]||'')[0] || '?').toUpperCase() + ((p[1]||'')[0]||'').toUpperCase();
+}
+function diasHasta(fecha){
+  if(!fecha) return null;
+  return Math.round((new Date(fecha+'T00:00:00') - new Date(D.hoy+'T00:00:00')) / 86400000);
+}
+function fechaCorta(f){
+  if(!f) return '';
+  var m = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var p = f.split('-');
+  return parseInt(p[2],10) + ' ' + m[parseInt(p[1],10)-1];
+}
+function duracion(min){
+  if(!min) return '';
+  var h = Math.floor(min/60), m = min%60;
+  return (h ? h+' h ' : '') + (m ? m+' min' : (h ? '' : '0 min'));
+}
+function cuentas(){
+  var vistas = {}, salida = [];
+  D.proyectos.forEach(function(p){
+    var c = p.cuenta || 'Sin cuenta';
+    if(!vistas[c]){ vistas[c]=1; salida.push(c); }
+  });
+  return salida.sort();
+}
+function avisar(texto, esError){
+  var a = document.getElementById('aviso');
+  a.textContent = texto;
+  a.className = 'aviso' + (esError ? ' error' : '');
+  a.hidden = false;
+  clearTimeout(avisar._t);
+  avisar._t = setTimeout(function(){ a.hidden = true; }, esError ? 5200 : 2800);
+}
+
+/* ============================================================
+   FILTRADO
+   ============================================================ */
+function tareasVisibles(){
+  var texto = filtros.texto.toLowerCase();
+  return D.tareas.filter(function(t){
+    var p = porId(D.proyectos, t.proyectoId);
+    if (filtros.cuenta !== 'todas' && (!p || (p.cuenta||'Sin cuenta') !== filtros.cuenta)) return false;
+    if (filtros.proyecto !== 'todos' && t.proyectoId !== filtros.proyecto) return false;
+    if (filtros.responsable !== 'todos'){
+      if (filtros.responsable === 'sin' ? !!t.responsableId : t.responsableId !== filtros.responsable) return false;
+    }
+    if (texto){
+      var bolsa = (t.titulo+' '+t.descripcion+' '+t.requisito+' '+(p?p.nombre+' '+p.cuenta:'')).toLowerCase();
+      if (bolsa.indexOf(texto) === -1) return false;
+    }
+    var d = diasHasta(t.fechaFin);
+    if (filtros.foco === 'vencidas' && !(d !== null && d < 0 && t.estado !== 'Hecho')) return false;
+    if (filtros.foco === 'semana' && !(d !== null && d >= 0 && d <= 7 && t.estado !== 'Hecho')) return false;
+    if (filtros.foco === 'bloqueadas' && !t.bloqueada) return false;
+    if (filtros.foco === 'huerfanas' && t.responsableId) return false;
+    return true;
+  }).sort(function(a,b){ return String(a.orden).localeCompare(String(b.orden)); });
+}
+
+/* ============================================================
+   DIBUJO
+   ============================================================ */
+function dibujar(){
+  document.getElementById('nProyectos').textContent = D.proyectos.length;
+  document.getElementById('nResponsables').textContent = D.responsables.length;
+
+  var titulos = {
+    tablero:['Gestión de actividades de Oscar Solano','Arrastra una tarjeta para cambiar su estado.'],
+    proyectos:['Proyectos por cuenta','Cada cuenta agrupa sus proyectos y cada proyecto sus actividades.'],
+    responsables:['Responsables','Las personas que pueden recibir actividades asignadas.']
+  };
+  document.getElementById('tituloVista').textContent = titulos[vista][0];
+  document.getElementById('subtituloVista').textContent = titulos[vista][1];
+  document.getElementById('btnPrincipal').textContent =
+    vista === 'proyectos' ? 'Nuevo proyecto' : vista === 'responsables' ? 'Nueva persona' : 'Nueva actividad';
+
+  var esTablero = vista === 'tablero';
+  ['busca','filtroProyecto','filtroResponsable','foco'].forEach(function(id){
+    document.getElementById(id).style.display = esTablero ? '' : 'none';
+  });
+  document.getElementById('filtroCuenta').style.display = (esTablero || vista === 'proyectos') ? '' : 'none';
+
+  dibujarFiltros();
+  if (esTablero){ dibujarFoco(); dibujarTablero(); }
+  else if (vista === 'proyectos') dibujarProyectos();
+  else dibujarResponsables();
+}
+
+function dibujarFiltros(){
+  var lista = cuentas();
+  var fc = document.getElementById('filtroCuenta');
+  fc.innerHTML = '<option value="todas">Todas las cuentas</option>' +
+    lista.map(function(c){ return '<option value="'+escapar(c)+'">'+escapar(c)+'</option>'; }).join('');
+  fc.value = lista.indexOf(filtros.cuenta) > -1 ? filtros.cuenta : 'todas';
+  filtros.cuenta = fc.value;
+
+  var visibles = D.proyectos.filter(function(p){
+    return filtros.cuenta === 'todas' || (p.cuenta||'Sin cuenta') === filtros.cuenta;
+  });
+  var fp = document.getElementById('filtroProyecto');
+  fp.innerHTML = '<option value="todos">Todos los proyectos</option>' +
+    visibles.map(function(p){ return '<option value="'+escapar(p.id)+'">'+escapar(p.nombre)+'</option>'; }).join('');
+  fp.value = porId(visibles, filtros.proyecto) ? filtros.proyecto : 'todos';
+  filtros.proyecto = fp.value;
+
+  var fr = document.getElementById('filtroResponsable');
+  fr.innerHTML = '<option value="todos">Todo el equipo</option><option value="sin">Sin responsable</option>' +
+    D.responsables.map(function(r){ return '<option value="'+escapar(r.id)+'">'+escapar(r.nombre)+'</option>'; }).join('');
+  fr.value = (filtros.responsable === 'sin' || porId(D.responsables, filtros.responsable)) ? filtros.responsable : 'todos';
+  filtros.responsable = fr.value;
+}
+
+function dibujarFoco(){
+  var base = D.tareas.filter(function(t){
+    var p = porId(D.proyectos, t.proyectoId);
+    if (filtros.cuenta !== 'todas' && (!p || (p.cuenta||'Sin cuenta') !== filtros.cuenta)) return false;
+    return filtros.proyecto === 'todos' || t.proyectoId === filtros.proyecto;
+  });
+  var vencidas=0, semana=0, bloqueadas=0, huerfanas=0;
+  base.forEach(function(t){
+    var d = diasHasta(t.fechaFin);
+    if (t.estado !== 'Hecho' && d !== null && d < 0) vencidas++;
+    if (t.estado !== 'Hecho' && d !== null && d >= 0 && d <= 7) semana++;
+    if (t.bloqueada) bloqueadas++;
+    if (!t.responsableId) huerfanas++;
+  });
+  var items = [['vencidas',vencidas,'Vencidas',true],['semana',semana,'Vencen en 7 días',false],
+               ['bloqueadas',bloqueadas,'Bloqueadas',true],['huerfanas',huerfanas,'Sin responsable',false]];
+  document.getElementById('foco').innerHTML = items.map(function(i){
+    return '<button data-foco="'+i[0]+'" aria-pressed="'+(filtros.foco===i[0])+'">' +
+      '<div class="cifra'+(i[3] && i[1]>0 ? ' alto' : '')+'">'+i[1]+'</div>' +
+      '<div class="etiqueta">'+i[2]+'</div></button>';
+  }).join('');
+}
+
+function dibujarTablero(){
+  var lienzo = document.getElementById('lienzo');
+  if (!D.proyectos.length){
+    lienzo.innerHTML = plantillaVacia('Empieza creando un proyecto',
+      'Las actividades viven dentro de un proyecto, y cada proyecto pertenece a una cuenta.',
+      'Crear proyecto','abrirProyecto()');
+    return;
+  }
+  var lista = tareasVisibles();
+  lienzo.innerHTML = '<div class="columnas">' + D.estados.map(function(estado){
+    var col = lista.filter(function(t){ return t.estado === estado; });
+    return '<section class="columna" data-estado="'+escapar(estado)+'">' +
+      '<div class="col-cab"><span class="col-nombre">'+escapar(estado)+'</span>' +
+      '<span class="col-conteo">'+col.length+'</span></div>' +
+      '<div class="col-cuerpo" data-zona="'+escapar(estado)+'">' +
+        (col.length ? col.map(tarjeta).join('')
+          : '<p style="font-size:14px;color:var(--tenue);padding:4px 2px 8px">Sin actividades aquí.</p>') +
+      '</div>' +
+      '<div class="col-pie"><button data-nueva="'+escapar(estado)+'">Agregar actividad</button></div>' +
+    '</section>';
+  }).join('') + '</div>';
+  conectarArrastre();
+}
+
+function tarjeta(t){
+  var p = porId(D.proyectos, t.proyectoId);
+  var r = porId(D.responsables, t.responsableId);
+  var d = diasHasta(t.fechaFin);
+  var color = p && p.color ? p.color : '#D6D8DD';
+
+  var chips = [];
+  if (t.bloqueada) chips.push('<span class="chip alerta">Bloqueada</span>');
+  if (t.fechaFin){
+    var clase = '', texto = 'Entrega ' + fechaCorta(t.fechaFin);
+    if (t.estado !== 'Hecho' && d < 0){ clase=' alerta'; texto = 'Vencida hace '+Math.abs(d)+(Math.abs(d)===1?' día':' días'); }
+    else if (t.estado !== 'Hecho' && d <= 3){ clase=' aviso'; texto = d===0 ? 'Vence hoy' : 'Faltan '+d+(d===1?' día':' días'); }
+    chips.push('<span class="chip'+clase+'">'+escapar(texto)+'</span>');
+  } else if (t.fechaInicio){
+    chips.push('<span class="chip">Desde '+escapar(fechaCorta(t.fechaInicio))+'</span>');
+  }
+  if (t.prioridad === 'Alta') chips.push('<span class="chip alerta">Prioridad alta</span>');
+  if (t.requisito) chips.push('<span class="chip calma" title="'+escapar(t.requisito)+'">Con requisito</span>');
+  if (t.minutos) chips.push('<span class="chip hecho">'+escapar(duracion(t.minutos))+' de foco</span>');
+  if (t.linkEntregable) chips.push('<a class="chip calma" href="'+escapar(t.linkEntregable)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">Entregable</a>');
+
+  return '<article class="tarjeta'+(POMO.tareaId===t.id?' enfocada':'')+'" draggable="true" data-id="'+escapar(t.id)+'" style="border-left-color:'+escapar(color)+'" tabindex="0">' +
+    (filtros.proyecto === 'todos' && p ? '<div class="t-proyecto">'+escapar(p.cuenta||'Sin cuenta')+' · '+escapar(p.nombre)+'</div>' : '') +
+    '<h4 class="t-titulo">'+escapar(t.titulo)+'</h4>' +
+    (t.descripcion ? '<p class="t-desc">'+escapar(t.descripcion)+'</p>' : '') +
+    (chips.length ? '<div class="t-meta">'+chips.join('')+'</div>' : '') +
+    '<div class="t-pie">' +
+      (r ? '<span class="avatar" style="background:'+escapar(color)+'">'+escapar(iniciales(r.nombre))+'</span><span class="t-persona">'+escapar(r.nombre)+'</span>'
+         : '<span class="avatar vacio">?</span><span class="t-persona">Sin responsable</span>') +
+      (t.estado !== 'Hecho' ? '<button class="btn-foco" data-foco-tarea="'+escapar(t.id)+'">Enfocar</button>' : '') +
+    '</div></article>';
+}
+
+function plantillaVacia(titulo, texto, boton, accion){
+  return '<div class="vacio"><h3>'+escapar(titulo)+'</h3><p>'+escapar(texto)+'</p>' +
+    '<button class="btn btn-primario" onclick="'+accion+'">'+escapar(boton)+'</button></div>';
+}
+
+/* ---------- Arrastrar y soltar ---------- */
+function conectarArrastre(){
+  Array.prototype.forEach.call(document.querySelectorAll('.tarjeta'), function(el){
+    el.addEventListener('click', function(){ abrirTarea(el.dataset.id); });
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); abrirTarea(el.dataset.id); }
+    });
+    el.addEventListener('dragstart', function(e){
+      arrastrando = el.dataset.id;
+      el.classList.add('arrastrando');
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', el.dataset.id); } catch(err){}
+    });
+    el.addEventListener('dragend', function(){ el.classList.remove('arrastrando'); arrastrando = null; });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-foco-tarea]'), function(b){
+    b.addEventListener('click', function(e){ e.stopPropagation(); iniciarPomodoro(b.dataset.focoTarea); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.col-cuerpo'), function(zona){
+    var col = zona.parentNode;
+    zona.addEventListener('dragover', function(e){
+      e.preventDefault(); e.dataTransfer.dropEffect='move'; col.classList.add('recibiendo');
+    });
+    zona.addEventListener('dragleave', function(e){
+      if (!zona.contains(e.relatedTarget)) col.classList.remove('recibiendo');
+    });
+    zona.addEventListener('drop', function(e){
+      e.preventDefault(); col.classList.remove('recibiendo');
+      if (arrastrando) soltarEn(arrastrando, zona.dataset.zona, posicionSoltado(zona, e.clientY));
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-nueva]'), function(b){
+    b.addEventListener('click', function(){ abrirTarea(null, b.dataset.nueva); });
+  });
+}
+
+function posicionSoltado(zona, y){
+  var hijos = Array.prototype.slice.call(zona.querySelectorAll('.tarjeta:not(.arrastrando)'));
+  for (var i = 0; i < hijos.length; i++){
+    var caja = hijos[i].getBoundingClientRect();
+    if (y < caja.top + caja.height/2) return i;
+  }
+  return hijos.length;
+}
+
+function soltarEn(id, estado, posicion){
+  var tarea = porId(D.tareas, id);
+  if (!tarea) return;
+  tarea.estado = estado;
+
+  var destino = tareasVisibles().filter(function(t){ return t.estado === estado && t.id !== id; });
+  destino.splice(posicion, 0, tarea);
+  destino.forEach(function(t,i){
+    var real = porId(D.tareas, t.id);
+    if (real) real.orden = ('00000'+(i+1)).slice(-6);
+  });
+  dibujar();
+
+  api('moverTarea', { id:id, estado:estado, orden: destino.map(function(t){ return t.id; }) })
+    .then(function(){ avisar('Actividad movida a ' + estado + '.'); })
+    .catch(function(err){ fallo(err); recargar(); });
+}
+
+/* ============================================================
+   PROYECTOS Y RESPONSABLES
+   ============================================================ */
+function dibujarProyectos(){
+  var lienzo = document.getElementById('lienzo');
+  if (!D.proyectos.length){
+    lienzo.innerHTML = plantillaVacia('Aún no hay proyectos',
+      'Un proyecto agrupa las actividades de un frente de trabajo. Asígnale una cuenta para ordenarlos por cliente.',
+      'Crear proyecto','abrirProyecto()');
+    return;
+  }
+  var grupos = cuentas().filter(function(c){ return filtros.cuenta === 'todas' || c === filtros.cuenta; });
+  lienzo.innerHTML = '<div class="panel">' + grupos.map(function(c){
+    var deCuenta = D.proyectos.filter(function(p){ return (p.cuenta||'Sin cuenta') === c; });
+    return '<section class="grupo-cuenta"><h2>'+escapar(c)+'</h2><div class="rejilla">' +
+      deCuenta.map(fichaProyecto).join('') + '</div></section>';
+  }).join('') + '</div>';
+}
+
+function fichaProyecto(p){
+  var tareas = D.tareas.filter(function(t){ return t.proyectoId === p.id; });
+  var listas = tareas.filter(function(t){ return t.estado === 'Hecho'; }).length;
+  var pct = tareas.length ? Math.round(listas/tareas.length*100) : 0;
+  var minutos = tareas.reduce(function(s,t){ return s + (t.minutos||0); }, 0);
+  var rango = [p.fechaInicio?fechaCorta(p.fechaInicio):'', p.fechaFin?fechaCorta(p.fechaFin):''].filter(Boolean).join(' – ');
+  return '<div class="ficha"><div class="ficha-cab">' +
+    '<span style="width:14px;height:14px;border-radius:5px;margin-top:6px;flex-shrink:0;background:'+escapar(p.color||'#D6D8DD')+'"></span>' +
+    '<div style="flex:1"><h3>'+escapar(p.nombre)+'</h3>' +
+    (p.descripcion ? '<p>'+escapar(p.descripcion)+'</p>' : '') +
+    (rango ? '<p>'+escapar(rango)+'</p>' : '') + '</div></div>' +
+    '<div class="progreso"><i style="width:'+pct+'%"></i></div>' +
+    '<p style="font-size:14px;color:var(--tenue);margin-top:8px">'+listas+' de '+tareas.length+' hechas · '+pct+'%' +
+      (minutos ? ' · '+escapar(duracion(minutos))+' de foco' : '') + '</p>' +
+    '<div class="ficha-acciones">' +
+      '<button onclick="verProyecto(\''+escapar(p.id)+'\')">Ver tablero</button>' +
+      '<button onclick="abrirProyecto(\''+escapar(p.id)+'\')">Editar</button>' +
+      '<button class="riesgo" onclick="borrarProyecto(\''+escapar(p.id)+'\')">Eliminar</button>' +
+    '</div></div>';
+}
+
+function verProyecto(id){
+  var p = porId(D.proyectos, id);
+  filtros.cuenta = p ? (p.cuenta||'Sin cuenta') : 'todas';
+  filtros.proyecto = id; filtros.foco = ''; vista = 'tablero';
+  marcarNav('tablero'); dibujar();
+}
+
+function dibujarResponsables(){
+  var lienzo = document.getElementById('lienzo');
+  if (!D.responsables.length){
+    lienzo.innerHTML = plantillaVacia('Aún no hay personas registradas',
+      'Guarda el nombre completo y el correo de cada persona para poder asignarle actividades.',
+      'Agregar persona','abrirResponsable()');
+    return;
+  }
+  lienzo.innerHTML = '<div class="panel"><div class="rejilla">' + D.responsables.map(function(r){
+    var suyas = D.tareas.filter(function(t){ return t.responsableId === r.id; });
+    var abiertas = suyas.filter(function(t){ return t.estado !== 'Hecho'; }).length;
+    return '<div class="ficha"><div class="ficha-cab">' +
+      '<span class="avatar" style="width:38px;height:38px;font-size:14px;background:var(--calma-bg);color:var(--calma-fg)">'+escapar(iniciales(r.nombre))+'</span>' +
+      '<div style="flex:1"><h3>'+escapar(r.nombre)+'</h3>' +
+      (r.rol ? '<p>'+escapar(r.rol)+'</p>' : '') + '<p>'+escapar(r.correo)+'</p></div></div>' +
+      '<p style="font-size:14px;color:var(--tenue);margin-top:14px">'+abiertas+' abiertas · '+suyas.length+' en total</p>' +
+      '<div class="ficha-acciones">' +
+        '<button onclick="verResponsable(\''+escapar(r.id)+'\')">Ver sus actividades</button>' +
+        '<button onclick="abrirResponsable(\''+escapar(r.id)+'\')">Editar</button>' +
+        '<button class="riesgo" onclick="borrarResponsable(\''+escapar(r.id)+'\')">Eliminar</button>' +
+      '</div></div>';
+  }).join('') + '</div></div>';
+}
+
+function verResponsable(id){
+  filtros.responsable = id; filtros.foco = ''; vista = 'tablero';
+  marcarNav('tablero'); dibujar();
+}
+
+function marcarNav(v){
+  Array.prototype.forEach.call(document.querySelectorAll('#nav button'), function(b){
+    b.setAttribute('aria-current', b.dataset.vista === v);
+  });
+}
+
+/* ============================================================
+   POMODORO
+   ============================================================ */
+var DUR = { foco: 25*60, corto: 5*60, largo: 15*60 };
+var ETIQUETA = { foco:'Foco 25 min', corto:'Descanso 5 min', largo:'Descanso 15 min' };
+var POMO = { tareaId:null, fase:'foco', restante:DUR.foco, corriendo:false, ciclos:0, reloj:null, ctx:null };
+
+function iniciarPomodoro(tareaId){
+  var t = porId(D.tareas, tareaId);
+  if (!t) return;
+  if (POMO.tareaId !== tareaId){
+    POMO.tareaId = tareaId; POMO.fase = 'foco'; POMO.restante = DUR.foco; POMO.ciclos = 0;
+  }
+  document.getElementById('pomodoro').hidden = false;
+  pintarPomodoro();
+  correrPomodoro(true);
+  hablar('A trabajar.');
+  if (vista === 'tablero') dibujarTablero();
+}
+
+function correrPomodoro(activar){
+  POMO.corriendo = activar;
+  clearInterval(POMO.reloj);
+  if (activar){
+    POMO.reloj = setInterval(function(){
+      POMO.restante--;
+      if (POMO.restante <= 0) terminarFase();
+      else pintarPomodoro();
+    }, 1000);
+  }
+  document.getElementById('pomoIniciar').textContent = activar ? 'Pausar' : 'Reanudar';
+}
+
+function terminarFase(){
+  clearInterval(POMO.reloj);
+  var siguiente;
+  if (POMO.fase === 'foco'){
+    POMO.ciclos++;
+    if (POMO.tareaId){
+      api('registrarPomodoro', { id: POMO.tareaId, minutos: 25 }).then(function(total){
+        var t = porId(D.tareas, POMO.tareaId);
+        if (t) t.minutos = total;
+        if (vista === 'tablero') dibujarTablero();
+      }).catch(function(){});
+    }
+    siguiente = (POMO.ciclos % 4 === 0) ? 'largo' : 'corto';
+    alarma(siguiente === 'largo'
+      ? 'Completaste dos horas de trabajo. Toma quince minutos de descanso.'
+      : 'Tiempo cumplido. Toma cinco minutos de descanso.');
+  } else {
+    siguiente = 'foco';
+    alarma('Se acabó el descanso. A trabajar.');
+  }
+  POMO.fase = siguiente;
+  POMO.restante = DUR[siguiente];
+  pintarPomodoro();
+  correrPomodoro(true);
+}
+
+function saltarFase(){ POMO.restante = 1; terminarFase(); }
+
+function cerrarPomodoro(){
+  clearInterval(POMO.reloj);
+  POMO.corriendo = false; POMO.tareaId = null;
+  POMO.fase = 'foco'; POMO.restante = DUR.foco; POMO.ciclos = 0;
+  document.getElementById('pomodoro').hidden = true;
+  if (vista === 'tablero') dibujarTablero();
+}
+
+function pintarPomodoro(){
+  var t = porId(D.tareas, POMO.tareaId);
+  var m = Math.floor(POMO.restante/60), s = POMO.restante%60;
+  document.getElementById('pomoReloj').textContent = m + ':' + (s<10?'0':'') + s;
+  var fase = document.getElementById('pomoFase');
+  fase.textContent = ETIQUETA[POMO.fase];
+  fase.dataset.fase = POMO.fase;
+  document.getElementById('pomoTarea').textContent = t ? t.titulo : 'Sin actividad';
+  document.getElementById('pomoBarra').style.width =
+    (100 - Math.round(POMO.restante / DUR[POMO.fase] * 100)) + '%';
+  var llenos = POMO.ciclos % 4 || (POMO.ciclos ? 4 : 0);
+  var dots = '';
+  for (var i=0;i<4;i++) dots += '<i class="'+(llenos > i ? 'lleno':'')+'"></i>';
+  document.getElementById('pomoCiclos').innerHTML = dots;
+}
+
+function alarma(texto){
+  pitidos(3);
+  setTimeout(function(){ hablar(texto); }, 1500);
+  avisar(texto);
+}
+
+function pitidos(n){
+  try{
+    if (!POMO.ctx) POMO.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var ctx = POMO.ctx;
+    if (ctx.state === 'suspended') ctx.resume();
+    for (var i=0;i<n;i++){
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      var t0 = ctx.currentTime + i*0.45;
+      o.type = 'square';
+      o.frequency.setValueAtTime(920, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.6, t0+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+0.38);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t0); o.stop(t0+0.42);
+    }
+  }catch(e){}
+}
+
+function hablar(texto){
+  try{
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(texto);
+    u.lang = 'es-ES'; u.volume = 1; u.rate = 0.98; u.pitch = 1;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+document.getElementById('pomoIniciar').addEventListener('click', function(){
+  if (!POMO.tareaId) return;
+  correrPomodoro(!POMO.corriendo);
+  if (POMO.corriendo) pitidos(1);
+});
+document.getElementById('pomoSaltar').addEventListener('click', saltarFase);
+document.getElementById('pomoCerrar').addEventListener('click', cerrarPomodoro);
+
+/* ============================================================
+   MODALES
+   ============================================================ */
+function abrirModal(titulo, cuerpo, pie){
+  document.getElementById('modalTitulo').textContent = titulo;
+  document.getElementById('modalCuerpo').innerHTML = cuerpo;
+  document.getElementById('modalPie').innerHTML = pie;
+  document.getElementById('velo').hidden = false;
+  var primero = document.querySelector('#modalCuerpo input, #modalCuerpo select, #modalCuerpo textarea');
+  if (primero) primero.focus();
+}
+function cerrarModal(){ document.getElementById('velo').hidden = true; }
+function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+function marcado(id){ var e = document.getElementById(id); return e ? e.checked : false; }
+function bloquearPie(estado){
+  Array.prototype.forEach.call(document.querySelectorAll('#modalPie button'), function(b){ b.disabled = estado; });
+}
+
+function abrirTarea(id, estadoPredeterminado){
+  if (!D.proyectos.length) return abrirProyecto();
+  var t = id ? porId(D.tareas, id) : null;
+  var estado = t ? t.estado : (estadoPredeterminado || 'Backlog');
+  var proyectoPre = t ? t.proyectoId : (filtros.proyecto !== 'todos' ? filtros.proyecto : D.proyectos[0].id);
+
+  var cuerpo =
+    '<div class="campo"><label for="fTitulo">Nombre de la actividad</label>' +
+      '<input type="text" id="fTitulo" value="'+escapar(t?t.titulo:'')+'" placeholder="Ej. Entregar informe de diagnóstico"></div>' +
+    '<div class="campo"><label for="fDesc">Descripción</label>' +
+      '<textarea id="fDesc" placeholder="Qué hay que hacer y con qué criterio se da por terminada.">'+escapar(t?t.descripcion:'')+'</textarea></div>' +
+    '<div class="par">' +
+      '<div class="campo"><label for="fProyecto">Proyecto</label><select id="fProyecto">' +
+        D.proyectos.map(function(p){
+          return '<option value="'+escapar(p.id)+'"'+(p.id===proyectoPre?' selected':'')+'>'+escapar((p.cuenta||'Sin cuenta')+' · '+p.nombre)+'</option>';
+        }).join('') + '</select></div>' +
+      '<div class="campo"><label for="fEstado">Estado</label><select id="fEstado">' +
+        D.estados.map(function(e){
+          return '<option value="'+escapar(e)+'"'+(e===estado?' selected':'')+'>'+escapar(e)+'</option>';
+        }).join('') + '</select></div>' +
+    '</div>' +
+    '<div class="par">' +
+      '<div class="campo"><label for="fResponsable">Responsable</label><select id="fResponsable">' +
+        '<option value="">Sin asignar</option>' +
+        D.responsables.map(function(r){
+          return '<option value="'+escapar(r.id)+'"'+(t && t.responsableId===r.id?' selected':'')+'>'+escapar(r.nombre)+'</option>';
+        }).join('') + '</select></div>' +
+      '<div class="campo"><label for="fPrioridad">Prioridad</label><select id="fPrioridad">' +
+        ['Alta','Media','Baja'].map(function(p){
+          var sel = t ? (t.prioridad===p) : (p==='Media');
+          return '<option'+(sel?' selected':'')+'>'+p+'</option>';
+        }).join('') + '</select></div>' +
+    '</div>' +
+    '<div class="par">' +
+      '<div class="campo"><label for="fInicio">Inicio</label><input type="date" id="fInicio" value="'+escapar(t?t.fechaInicio:'')+'"></div>' +
+      '<div class="campo"><label for="fFin">Entrega</label><input type="date" id="fFin" value="'+escapar(t?t.fechaFin:'')+'"></div>' +
+    '</div>' +
+    '<div class="campo"><label for="fRequisito">Requisito previo</label>' +
+      '<input type="text" id="fRequisito" value="'+escapar(t?t.requisito:'')+'" placeholder="Qué debe existir antes de empezar"></div>' +
+    '<label class="casilla"><input type="checkbox" id="fBloqueada"'+(t && t.bloqueada?' checked':'')+'>Está bloqueada ahora mismo</label>' +
+    '<div class="campo"><label for="fLink">Enlace del entregable</label>' +
+      '<input type="url" id="fLink" value="'+escapar(t?t.linkEntregable:'')+'" placeholder="https://…"></div>' +
+    '<div class="campo"><label for="fNotas">Notas</label>' +
+      '<textarea id="fNotas" placeholder="Acuerdos, cambios de alcance, pendientes menores.">'+escapar(t?t.notas:'')+'</textarea></div>' +
+    (t && t.minutos ? '<div class="ayuda">Tiempo de foco acumulado: '+escapar(duracion(t.minutos))+'.</div>' : '');
+
+  var pie = '<button class="btn btn-primario" onclick="guardarTarea(\''+escapar(t?t.id:'')+'\')">Guardar actividad</button>' +
+    '<button class="btn btn-plano" onclick="cerrarModal()">Cancelar</button>' +
+    (t ? '<div class="crece"></div>' +
+      (t.estado !== 'Hecho' ? '<button class="btn btn-plano" onclick="cerrarModal();iniciarPomodoro(\''+escapar(t.id)+'\')">Enfocar 25 min</button>' : '') +
+      (t.responsableId ? '<button class="btn btn-plano" onclick="enviarAviso(\''+escapar(t.id)+'\')">Avisar por correo</button>' : '') +
+      '<button class="btn btn-riesgo" onclick="borrarTarea(\''+escapar(t.id)+'\')">Eliminar</button>' : '');
+
+  abrirModal(t ? 'Editar actividad' : 'Nueva actividad', cuerpo, pie);
+}
+
+function guardarTarea(id){
+  bloquearPie(true);
+  api('guardarTarea', {
+    id: id || '', titulo: val('fTitulo'), descripcion: val('fDesc'),
+    proyectoId: val('fProyecto'), estado: val('fEstado'),
+    responsableId: val('fResponsable'), prioridad: val('fPrioridad'),
+    fechaInicio: val('fInicio'), fechaFin: val('fFin'),
+    requisito: val('fRequisito'), bloqueada: marcado('fBloqueada'),
+    linkEntregable: val('fLink'), notas: val('fNotas')
+  }).then(function(){
+    cerrarModal(); recargar(function(){ avisar('Actividad guardada.'); });
+  }).catch(function(e){ bloquearPie(false); fallo(e); });
+}
+
+function borrarTarea(id){
+  if (!confirm('¿Eliminar esta actividad? No se puede deshacer.')) return;
+  api('eliminarTarea', { id:id }).then(function(){
+    cerrarModal(); recargar(function(){ avisar('Actividad eliminada.'); });
+  }).catch(fallo);
+}
+
+function enviarAviso(id){
+  bloquearPie(true);
+  api('avisarResponsable', { id:id }).then(function(correo){
+    bloquearPie(false); avisar('Correo enviado a ' + correo + '.');
+  }).catch(function(e){ bloquearPie(false); fallo(e); });
+}
+
+function abrirProyecto(id){
+  var p = id ? porId(D.proyectos, id) : null;
+  var color = p ? p.color : COLORES[D.proyectos.length % COLORES.length][0];
+  var listaCuentas = cuentas();
+
+  var cuerpo =
+    '<div class="campo"><label for="pNombre">Nombre del proyecto</label>' +
+      '<input type="text" id="pNombre" value="'+escapar(p?p.nombre:'')+'" placeholder="Ej. Capacitación Conexiia"></div>' +
+    '<div class="campo"><label for="pCuenta">Cuenta</label>' +
+      '<input type="text" id="pCuenta" list="listaCuentas" value="'+escapar(p?p.cuenta:'')+'" placeholder="Cliente o unidad a la que pertenece">' +
+      '<datalist id="listaCuentas">' + listaCuentas.map(function(c){ return '<option value="'+escapar(c)+'">'; }).join('') + '</datalist>' +
+      '<div class="ayuda">Los proyectos se agrupan por cuenta en la vista de proyectos.</div></div>' +
+    '<div class="campo"><label for="pDesc">Descripción</label>' +
+      '<textarea id="pDesc" placeholder="Objetivo y alcance del proyecto.">'+escapar(p?p.descripcion:'')+'</textarea></div>' +
+    '<div class="par">' +
+      '<div class="campo"><label for="pInicio">Inicio</label><input type="date" id="pInicio" value="'+escapar(p?p.fechaInicio:'')+'"></div>' +
+      '<div class="campo"><label for="pFin">Cierre previsto</label><input type="date" id="pFin" value="'+escapar(p?p.fechaFin:'')+'"></div>' +
+    '</div>' +
+    '<div class="campo"><label for="pColor">Color</label><select id="pColor">' +
+      COLORES.map(function(c){
+        return '<option value="'+c[0]+'"'+(c[0]===color?' selected':'')+'>'+c[1]+'</option>';
+      }).join('') + '</select>' +
+      '<div class="ayuda">Marca el borde izquierdo de cada tarjeta del proyecto.</div></div>';
+
+  var pie = '<button class="btn btn-primario" onclick="guardarProyecto(\''+escapar(p?p.id:'')+'\')">Guardar proyecto</button>' +
+    '<button class="btn btn-plano" onclick="cerrarModal()">Cancelar</button>';
+  abrirModal(p ? 'Editar proyecto' : 'Nuevo proyecto', cuerpo, pie);
+}
+
+function guardarProyecto(id){
+  bloquearPie(true);
+  api('guardarProyecto', {
+    id: id || '', nombre: val('pNombre'), cuenta: val('pCuenta'), descripcion: val('pDesc'),
+    fechaInicio: val('pInicio'), fechaFin: val('pFin'), color: val('pColor')
+  }).then(function(){
+    cerrarModal(); recargar(function(){ avisar('Proyecto guardado.'); });
+  }).catch(function(e){ bloquearPie(false); fallo(e); });
+}
+
+function borrarProyecto(id){
+  var n = D.tareas.filter(function(t){ return t.proyectoId === id; }).length;
+  if (!confirm('Se eliminará el proyecto y sus ' + n + ' actividades. ¿Continuar?')) return;
+  api('eliminarProyecto', { id:id }).then(function(){
+    recargar(function(){ avisar('Proyecto eliminado.'); });
+  }).catch(fallo);
+}
+
+function abrirResponsable(id){
+  var r = id ? porId(D.responsables, id) : null;
+  var cuerpo =
+    '<div class="campo"><label for="rNombre">Nombre completo</label>' +
+      '<input type="text" id="rNombre" value="'+escapar(r?r.nombre:'')+'" placeholder="Nombres y apellidos"></div>' +
+    '<div class="campo"><label for="rCorreo">Correo electrónico</label>' +
+      '<input type="email" id="rCorreo" value="'+escapar(r?r.correo:'')+'" placeholder="persona@dominio.com">' +
+      '<div class="ayuda">Se usa para enviarle el detalle de sus actividades.</div></div>' +
+    '<div class="campo"><label for="rRol">Rol o cargo</label>' +
+      '<input type="text" id="rRol" value="'+escapar(r?r.rol:'')+'" placeholder="Ej. Mentor, diseñadora, coordinador"></div>';
+  var pie = '<button class="btn btn-primario" onclick="guardarResponsable(\''+escapar(r?r.id:'')+'\')">Guardar persona</button>' +
+    '<button class="btn btn-plano" onclick="cerrarModal()">Cancelar</button>';
+  abrirModal(r ? 'Editar persona' : 'Nueva persona', cuerpo, pie);
+}
+
+function guardarResponsable(id){
+  bloquearPie(true);
+  api('guardarResponsable', { id: id || '', nombre: val('rNombre'), correo: val('rCorreo'), rol: val('rRol') })
+    .then(function(){ cerrarModal(); recargar(function(){ avisar('Persona guardada.'); }); })
+    .catch(function(e){ bloquearPie(false); fallo(e); });
+}
+
+function borrarResponsable(id){
+  if (!confirm('Se eliminará a esta persona y sus actividades quedarán sin responsable. ¿Continuar?')) return;
+  api('eliminarResponsable', { id:id }).then(function(){
+    recargar(function(){ avisar('Persona eliminada.'); });
+  }).catch(fallo);
+}
+
+/* ============================================================
+   EVENTOS
+   ============================================================ */
+document.getElementById('nav').addEventListener('click', function(e){
+  var b = e.target;
+  while (b && b !== this && !(b.dataset && b.dataset.vista)) b = b.parentNode;
+  if (!b || !b.dataset || !b.dataset.vista) return;
+  vista = b.dataset.vista;
+  marcarNav(vista);
+  dibujar();
+});
+
+document.getElementById('btnTema').addEventListener('click', function(){
+  aplicarTema(document.body.dataset.tema === 'oscuro' ? 'claro' : 'oscuro');
+});
+
+document.getElementById('btnPrincipal').addEventListener('click', function(){
+  if (vista === 'proyectos') abrirProyecto();
+  else if (vista === 'responsables') abrirResponsable();
+  else abrirTarea();
+});
+
+document.getElementById('busca').addEventListener('input', function(){
+  clearTimeout(this._t);
+  var v = this.value;
+  this._t = setTimeout(function(){ filtros.texto = v; dibujarTablero(); }, 180);
+});
+
+document.getElementById('filtroCuenta').addEventListener('change', function(){
+  filtros.cuenta = this.value; filtros.proyecto = 'todos'; dibujar();
+});
+document.getElementById('filtroProyecto').addEventListener('change', function(){
+  filtros.proyecto = this.value; dibujar();
+});
+document.getElementById('filtroResponsable').addEventListener('change', function(){
+  filtros.responsable = this.value; dibujarTablero();
+});
+document.getElementById('foco').addEventListener('click', function(e){
+  var b = e.target;
+  while (b && b !== this && !(b.dataset && b.dataset.foco)) b = b.parentNode;
+  if (!b || !b.dataset || !b.dataset.foco) return;
+  filtros.foco = filtros.foco === b.dataset.foco ? '' : b.dataset.foco;
+  dibujar();
+});
+
+document.getElementById('btnCerrar').addEventListener('click', cerrarModal);
+document.getElementById('velo').addEventListener('mousedown', function(e){
+  if (e.target === this) cerrarModal();
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && !document.getElementById('velo').hidden) cerrarModal();
+});
+
+document.getElementById('verHoja').addEventListener('click', function(){
+  if (D.urlHoja) window.open(D.urlHoja, '_blank');
+  else avisar('Todavía no se ha cargado la dirección de la hoja.', true);
+});
+
+arrancar();
+</script>
+</body>
+</html>
