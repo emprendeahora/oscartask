@@ -56,7 +56,7 @@ Proeza es una comunidad de latinas feministas. Acelera la participación de muje
 
 ## 4. Animaciones (pocas y con intención)
 
-Librerías: **GSAP 3 + ScrollTrigger** y **Lenis** (scroll suave), alojadas dentro del proyecto sin depender de CDN.
+Librerías: **GSAP 3.15 + ScrollTrigger** y **Lenis 1.3** (scroll suave), cargadas desde jsDelivr con versión fija.
 
 1. **Entrada:** las letras de "Proeza" suben una a una, la foto del grupo se "pega" como un sticker y los stickers aparecen girando.
 2. **Línea de tiempo:** la línea rosa se dibuja al hacer scroll y cada hito entra a su lado.

@@ -68,7 +68,7 @@
     const texto = interes.options[interes.selectedIndex].text;
     const cuerpo = `Hola, Proeza. Soy ${nombre.value.trim()} (${correo.value.trim()}). Me interesa: ${texto}.`;
     window.location.href = `mailto:${CORREO_CONTACTO}?subject=${encodeURIComponent("Quiero sumarme a Proeza")}&body=${encodeURIComponent(cuerpo)}`;
-    estado.textContent = "Listo. Abrimos tu correo con el mensaje escrito; solo falta enviarlo.";
+    estado.textContent = `Abrimos tu correo con el mensaje listo; solo falta enviarlo. Si no se abrió, escríbenos a ${CORREO_CONTACTO} o por Instagram a @proeza.feminista.`;
     estado.classList.add("es-ok");
   });
 
