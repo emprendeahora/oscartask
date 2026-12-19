@@ -12,8 +12,8 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-  /* Correo de contacto: reemplazar por el correo oficial de Proeza */
-  const CORREO_CONTACTO = "hola@proeza.org";
+  /* Correo de contacto de Proeza (también recibe las solicitudes de llamada) */
+  const CORREO_CONTACTO = "proeza.feminista@gmail.com";
 
   /* ---------- Menú móvil ---------- */
   const menuBoton = $("[data-menu-boton]");
@@ -51,25 +51,65 @@
     });
   });
 
-  /* ---------- Formulario ---------- */
-  const form = $("[data-formulario]");
-  const estado = $("[data-estado]");
-  const interes = $("#f-interes");
-  $$("[data-tema]").forEach(a => a.addEventListener("click", () => { interes.value = a.dataset.tema; }));
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const nombre = form.nombre, correo = form.correo;
-    let error = "";
-    [nombre, correo].forEach(c => c.removeAttribute("aria-invalid"));
-    if (!nombre.value.trim()) { error = "Escribe tu nombre para poder responderte."; nombre.setAttribute("aria-invalid", "true"); nombre.focus(); }
-    else if (!correo.validity.valid || !correo.value.trim()) { error = "Revisa tu correo: debe verse como nombre@dominio.com."; correo.setAttribute("aria-invalid", "true"); correo.focus(); }
-    estado.className = "formulario__estado campo--ancho";
-    if (error) { estado.textContent = error; estado.classList.add("es-error"); return; }
-    const texto = interes.options[interes.selectedIndex].text;
-    const cuerpo = `Hola, Proeza. Soy ${nombre.value.trim()} (${correo.value.trim()}). Me interesa: ${texto}.`;
-    window.location.href = `mailto:${CORREO_CONTACTO}?subject=${encodeURIComponent("Quiero sumarme a Proeza")}&body=${encodeURIComponent(cuerpo)}`;
-    estado.textContent = `Abrimos tu correo con el mensaje listo; solo falta enviarlo. Si no se abrió, escríbenos a ${CORREO_CONTACTO} o por Instagram a @proeza.feminista.`;
-    estado.classList.add("es-ok");
+  /* ---------- Formularios (Súmate y Agenda) ----------
+     Por ahora abren el correo con el mensaje listo. Para guardar en una base de datos,
+     solo hay que cambiar enviarSolicitud(). */
+  const enviarSolicitud = ({ asunto, cuerpo }) => {
+    window.location.href = `mailto:${CORREO_CONTACTO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+  };
+  const textoDe = sel => sel.options[sel.selectedIndex].text;
+  const telefonoDe = f => {
+    const num = f.telefono.value.trim();
+    return num ? `${f.codigo.value} ${num}` : "";
+  };
+  const validar = f => {
+    const campos = [f.nombre, f.correo, f.telefono];
+    campos.forEach(c => c.removeAttribute("aria-invalid"));
+    const digitos = f.telefono.value.replace(/\D/g, "");
+    const fallo = (c, msj) => { c.setAttribute("aria-invalid", "true"); c.focus(); return msj; };
+    if (!f.nombre.value.trim()) return fallo(f.nombre, "Escribe tu nombre para poder responderte.");
+    if (!f.correo.value.trim() || !f.correo.validity.valid) return fallo(f.correo, "Revisa tu correo: debe verse como nombre@dominio.com.");
+    if (f.telefono.value.trim() && (digitos.length < 6 || digitos.length > 14 || /[^\d\s().-]/.test(f.telefono.value))) return fallo(f.telefono, "Revisa el teléfono: escribe solo el número, sin el código de país (entre 6 y 14 dígitos).");
+    return "";
+  };
+  const MENSAJES = {
+    sumate: f => ({
+      asunto: "Quiero sumarme a Proeza",
+      cuerpo: `Hola, Proeza. Soy ${f.nombre.value.trim()} (${f.correo.value.trim()}${telefonoDe(f) ? `, ${telefonoDe(f)}` : ""}). Me interesa: ${textoDe(f.interes)}.`,
+      ok: `Abrimos tu correo con el mensaje listo; solo falta enviarlo. Si no se abrió, escríbenos a ${CORREO_CONTACTO} o por Instagram a @proeza.feminista.`
+    }),
+    agenda: f => {
+      const dias = $$("[name=dias]:checked", f).map(c => c.value).join(", ") || "Cualquier día";
+      const franja = ($("[name=franja]:checked", f) || {}).value || "";
+      return {
+        asunto: `Solicitud de llamada de 30 min: ${textoDe(f.motivo)}`,
+        cuerpo: [
+          "Hola, Proeza. Quiero agendar una llamada de 30 minutos.",
+          `Nombre: ${f.nombre.value.trim()}`,
+          `Correo: ${f.correo.value.trim()}`,
+          telefonoDe(f) && `Teléfono: ${telefonoDe(f)}`,
+          f.organizacion.value.trim() && `Organización: ${f.organizacion.value.trim()}`,
+          `Motivo: ${textoDe(f.motivo)}`,
+          `Disponibilidad: ${dias}, en la ${franja.toLowerCase()} (${f.zona.value.trim() || "zona horaria no indicada"})`,
+          f.comentario.value.trim() && `Comentario: ${f.comentario.value.trim()}`
+        ].filter(Boolean).join("\n"),
+        ok: "¡Gracias! Recibimos tu solicitud. Te escribiremos para confirmar el día y la hora. Si tu correo no se abrió, escríbenos a " + CORREO_CONTACTO + "."
+      };
+    }
+  };
+  try { $$("[data-zona]").forEach(z => { z.value = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; }); } catch {}
+  $$("[data-formulario]").forEach(f => {
+    const estado = $("[data-estado]", f);
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      estado.className = "formulario__estado campo--ancho";
+      const error = validar(f);
+      if (error) { estado.textContent = error; estado.classList.add("es-error"); return; }
+      const m = MENSAJES[f.dataset.formulario](f);
+      enviarSolicitud(m);
+      estado.textContent = m.ok;
+      estado.classList.add("es-ok");
+    });
   });
 
   /* ---------- Podcast: temporadas, carrusel y reproductor ---------- */
@@ -294,10 +334,13 @@
     if (puntos.length) tl.from(puntos, { scale: 0, duration: .5, stagger: .06, ease: "back.out(2)" }, "<.1");
   });
 
-  /* Fundadora: la flor gira con el scroll y el trayecto entra paso a paso */
+  /* Fundadora: la flor gira con el scroll y el texto entra por párrafos */
   gsap.fromTo(".retrato__flor", { rotate: -20 }, { rotate: 25, ease: "none", scrollTrigger: { trigger: "[data-retrato]", start: "top bottom", end: "bottom top", scrub: true } });
-  gsap.from(".paso", { y: 60, opacity: 0, duration: .9, stagger: .12, ease: "expo.out", scrollTrigger: { trigger: ".trayecto", start: "top 80%" } });
+  gsap.from(".fundadora__prosa p", { y: 40, opacity: 0, duration: .9, stagger: .12, ease: "expo.out", scrollTrigger: { trigger: ".fundadora__prosa", start: "top 85%" } });
   gsap.from("[data-cita-fundadora] p", { y: 40, opacity: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: "[data-cita-fundadora]", start: "top 80%" } });
+
+  /* Blog: las tarjetas entran escalonadas */
+  gsap.from(".articulo", { y: 60, opacity: 0, duration: .9, stagger: .12, ease: "expo.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".articulos", start: "top 82%" } });
 
   addEventListener("load", () => ScrollTrigger.refresh());
 })();

@@ -107,19 +107,26 @@ Las citas son textuales de la entrevista. La sección sigue el patrón de Vital 
 
 **Redes:** Instagram, TikTok, LinkedIn, YouTube y Spotify están en el pie de página, como pastillas con ícono.
 
-## 7. Pendientes para Proeza
+## 7. Ronda de ajustes (diciembre 2026)
 
-- [ ] **Foto de Claireth** en buena resolución, con permiso de uso. Reemplaza la flor violeta con «Clai» en `.retrato`.
-- [ ] **LinkedIn personal de Claireth**, para afinar la trayectoria: cargos, fechas y organizaciones.
-- [ ] Confirmar si quiere sumar otros reconocimientos. En la web apareció una mención a «Mujer líder del año 2025» en Nicaragua, pero no se pudo verificar y por eso no está publicada.
-- [ ] **Correo oficial** para el formulario (en `assets/js/main.js`, constante `CORREO_CONTACTO`; ahora es el provisional `hola@proeza.org`). Para recibir los mensajes sin abrir el programa de correo se puede conectar Formspree, Tally o Google Forms.
-- [ ] **Cifras de impacto:** cuántas mujeres formadas, países, episodios, conferencias. Son la prueba social más fuerte de las webs de referencia.
+- Se quitó el tema de violencia de género de talleres, investigación, citas y temas para organizaciones. Solo queda el nombre oficial de la maestría de Claireth en York.
+- **Teléfono con código de país** (22 países; Colombia por defecto) en Súmate y en la nueva sección «Conversemos».
+- **«Conversemos»:** solicitud de llamada de 30 minutos con motivo, días, horario y zona horaria. Por ahora abre el correo de proeza.feminista@gmail.com con todo listo. Para guardar en una base de datos basta con cambiar `enviarSolicitud()` en `assets/js/main.js`.
+- **Bio de Claireth:** reescrita en prosa a partir de la bio que envió Proeza.
+- **Blog «Voces de Proeza»:** los 3 artículos publicados en LinkedIn (Sofía Tejada, Isabela Higuera y Katherine Leal), con sus portadas.
+- **Fotos reales:** Instagram pide iniciar sesión, así que no se pudieron descargar fotos de ahí.
+  - La foto de Claireth viene de la entrevista de La Estrella de Panamá, con crédito.
+  - Las del Proyecto ADA vienen de un post de LinkedIn.
+
+## 8. Pendientes para Proeza
+
+- [ ] **Fotos propias** del equipo, talleres y eventos (6–10) para el hero, Nosotras y una galería. Lo ideal es la carpeta original de Instagram.
+- [ ] **Foto de Claireth** propia o con permiso de La Estrella de Panamá.
+- [ ] **Agenda:** enlace de Google Calendar (Agenda de citas) o una base de datos para las solicitudes de llamada.
+- [ ] Nuevos artículos del blog: se agregan copiando una tarjeta `.articulo` en `#blog`.
 - [ ] **Logo nuevo:** se reemplaza solo la pastilla `.logo` cuando esté listo.
-- [ ] **Fotos propias en buena resolución:** las actuales salen de la presentación.
-- [x] Enlaces al podcast (Spotify, YouTube, Apple Podcasts).
 - [ ] Enlace o PDF de la revista Voces Femeninas.
 - [ ] Testimonios de participantes y logos de aliadas u organizaciones clientas.
-- [ ] Dominio y hosting: el sitio es estático y se puede publicar en Netlify, Vercel, GitHub Pages o cualquier hosting.
 
 ## Fuentes consultadas
 
