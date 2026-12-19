@@ -72,6 +72,105 @@
     estado.classList.add("es-ok");
   });
 
+  /* ---------- Podcast: temporadas, carrusel y reproductor ---------- */
+  const EPISODIOS = window.EPISODIOS || [];
+  const SPOTIFY_SHOW = "https://open.spotify.com/show/2JAVEmkieFguz1NJTDlToD";
+  let enMarco = false;
+  try { enMarco = window.self !== window.top; } catch { enMarco = true; }
+  const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const urlVideo = id => `https://www.youtube.com/watch?v=${id}`;
+  const embed = id => `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Video de Proeza Podcast" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+
+  const RESUMENES = {
+    3: "Clai, Pau y Dani recorren Bogotá para hablar con colectivos, activistas y amigas sobre lo cotidiano: trabajo, citas, masculinidades y el cuerpo.",
+    2: "Nuestra primera temporada en video: activismo, moda, neurociencia y mujeres en la música clásica.",
+    1: "Donde empezó todo: entrevistas con mujeres líderes y series sobre educación, arte, amor propio y mujeres en la tecnología."
+  };
+  const etiqueta = e => ({ bienvenida: "Bienvenida", trailer: "Tráiler", presentacion: "Presentación", especial: "Episodio especial" }[e.tipo] || `Episodio ${e.numero}`);
+  const tarjeta = e => {
+    const foto = e.youtube
+      ? `<a class="episodio__foto" href="${urlVideo(esc(e.youtube))}" target="_blank" rel="noopener" data-video="${esc(e.youtube)}" aria-label="Reproducir «${esc(e.titulo)}»"><img src="assets/img/podcast/${esc(e.youtube)}.webp" width="320" height="180" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></a>`
+      : `<div class="episodio__foto episodio__foto--sin-video"><img src="assets/img/podcast.webp" width="187" height="184" alt="" loading="lazy"></div>`;
+    const enlaces = [
+      e.youtube && `<a href="${urlVideo(esc(e.youtube))}" target="_blank" rel="noopener" aria-label="Ver «${esc(e.titulo)}» en YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a>`,
+      `<a href="${esc(e.spotify || SPOTIFY_SHOW)}" target="_blank" rel="noopener" aria-label="Escuchar «${esc(e.titulo)}» en Spotify"><svg aria-hidden="true"><use href="#i-spotify"/></svg>Spotify</a>`,
+      e.apple && `<a href="${esc(e.apple)}" target="_blank" rel="noopener" aria-label="Escuchar «${esc(e.titulo)}» en Apple Podcasts"><svg aria-hidden="true"><use href="#i-apple"/></svg>Apple</a>`
+    ].filter(Boolean).join("");
+    return `<li class="episodio">${foto}<div class="episodio__texto">
+      <p class="episodio__num">${etiqueta(e)}${e.minutos ? `, ${e.minutos} min` : ""}</p>
+      <h4>${esc(e.titulo)}</h4>
+      <p class="episodio__resumen">${esc(e.resumen)}</p>
+      <div class="enlaces-ep">${enlaces}</div></div></li>`;
+  };
+
+  const lista = $("[data-episodios]");
+  const resumen = $("[data-resumen]");
+  const panel = $("#panel-temporada");
+  const pestanas = $$("[data-pestanas] [role=tab]");
+  const flechas = $$("[data-mover]");
+  const actualizarFlechas = () => {
+    const max = lista.scrollWidth - lista.clientWidth - 4;
+    flechas[0].disabled = lista.scrollLeft <= 4;
+    flechas[1].disabled = lista.scrollLeft >= max;
+  };
+  const mostrarTemporada = (t, conFoco) => {
+    pestanas.forEach(p => {
+      const activa = p.dataset.temporada === String(t);
+      p.setAttribute("aria-selected", String(activa));
+      p.tabIndex = activa ? 0 : -1;
+      if (activa) { panel.setAttribute("aria-labelledby", p.id); if (conFoco) p.focus(); }
+    });
+    const eps = EPISODIOS.filter(e => e.temporada === Number(t))
+      .sort((a, b) => (a.tipo === "especial") - (b.tipo === "especial") || (Number(t) === 1 ? a.numero - b.numero : b.numero - a.numero));
+    resumen.textContent = `${RESUMENES[t]} ${eps.length} episodios.`;
+    lista.innerHTML = eps.map(tarjeta).join("");
+    lista.scrollLeft = 0;
+    actualizarFlechas();
+    if (window.gsap && !reducirMovimiento) gsap.from(lista.children, { opacity: 0, x: 40, duration: .6, stagger: .05, ease: "expo.out", clearProps: "all" });
+  };
+  if (lista && EPISODIOS.length) {
+    pestanas.forEach((p, i) => {
+      p.addEventListener("click", () => mostrarTemporada(p.dataset.temporada));
+      p.addEventListener("keydown", e => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        mostrarTemporada(pestanas[(i + d + pestanas.length) % pestanas.length].dataset.temporada, true);
+      });
+    });
+    flechas.forEach(b => b.addEventListener("click", () => {
+      lista.scrollBy({ left: Number(b.dataset.mover) * lista.clientWidth * .85, behavior: reducirMovimiento ? "auto" : "smooth" });
+    }));
+    lista.addEventListener("scroll", actualizarFlechas, { passive: true });
+    lista.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); flechas[e.key === "ArrowRight" ? 1 : 0].click(); }
+    });
+    addEventListener("resize", actualizarFlechas);
+    mostrarTemporada(3);
+  }
+
+  /* Reproductor: en la web real reproduce aquí mismo; dentro de un marco (vista previa) el enlace abre YouTube */
+  const visor = $("[data-visor]");
+  const visorMarco = $("[data-visor-marco]");
+  const cerrarVisor = () => { visorMarco.innerHTML = ""; if (visor.open) visor.close(); };
+  $("[data-cerrar]").addEventListener("click", cerrarVisor);
+  visor.addEventListener("close", () => { visorMarco.innerHTML = ""; });
+  visor.addEventListener("click", e => { if (e.target === visor) cerrarVisor(); });
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-video]");
+    if (!b) return;
+    const id = b.dataset.video;
+    if (enMarco) return; /* en la vista previa el enlace abre YouTube en otra pestaña */
+    e.preventDefault();
+    if (b.closest("[data-reproductor]")) { b.closest("[data-reproductor]").innerHTML = embed(id); return; }
+    visorMarco.innerHTML = embed(id);
+    visor.showModal();
+  });
+
+  /* Reproductor de Spotify del programa (solo en la web real) */
+  const sp = $("[data-spotify]");
+  if (sp && !enMarco) sp.innerHTML = `<iframe src="https://open.spotify.com/embed/show/2JAVEmkieFguz1NJTDlToD?utm_source=generator" title="Proeza Podcast en Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+
   /* ---------- Cabecera: se vuelve sólida y se esconde al bajar ---------- */
   const cabecera = $("[data-cabecera]");
   let ultimaY = 0;

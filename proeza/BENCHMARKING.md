@@ -65,13 +65,32 @@ Librerías: **GSAP 3.15 + ScrollTrigger** y **Lenis 1.3** (scroll suave), cargad
 5. **Interacciones:** acordeón de programas con el color de cada programa, menú móvil que se abre en círculo y botones que se inclinan como un sticker.
 6. **Accesibilidad:** si el dispositivo tiene activado "reducir movimiento", se desactivan las animaciones y el scroll suave, y todo el contenido queda visible.
 
-## 5. Pendientes para Proeza
+## 5. Sección del podcast
+
+- **Fuentes:**
+  - Feed RSS del programa (`anchor.fm/s/3e8eb474/podcast/rss`): títulos, temporadas y descripciones.
+  - Apple Podcasts: enlaces por episodio.
+  - Canal de YouTube @proezapodcast: videos y miniaturas.
+  - Spotify: enlace al programa y al último episodio.
+- **Organización:** 3 pestañas (Temporada 3, 2 y 1) con 31 episodios en total. Cada tarjeta tiene botón de reproducir y enlaces a YouTube, Spotify y Apple.
+- **Llamadas a la acción:**
+  - "Suscríbete en YouTube" abre directamente el aviso de suscripción (`?sub_confirmation=1`).
+  - "Síguenos en Spotify" lleva al programa.
+  - Al final de la sección hay una franja de suscripción.
+- **Reproducción:** en la web publicada, los videos se reproducen dentro de la página y el reproductor de Spotify aparece integrado. En la vista previa de claude.ai, que no permite reproductores externos, los botones abren YouTube en otra pestaña.
+- **Episodios nuevos:** no aparecen solos. La lista está en `assets/js/episodios.js` y hay que actualizarla, igual que las miniaturas en `assets/img/podcast/`.
+- **Pendiente:**
+  - El episodio T1.E13 ("La Proeza del Amor Propio") no está en YouTube.
+  - En el feed, el episodio de neurociencia figura como T2.EP4 y en YouTube como T2.EP3. Conviene unificarlo.
+
+## 6. Pendientes para Proeza
 
 - [ ] **Correo oficial** para el formulario (en `assets/js/main.js`, constante `CORREO_CONTACTO`; ahora es el provisional `hola@proeza.org`). Para recibir los mensajes sin abrir el programa de correo se puede conectar Formspree, Tally o Google Forms.
 - [ ] **Cifras de impacto:** cuántas mujeres formadas, países, episodios, conferencias. Son la prueba social más fuerte de las webs de referencia.
 - [ ] **Logo nuevo:** se reemplaza solo la pastilla `.logo` cuando esté listo.
 - [ ] **Fotos propias en buena resolución:** las actuales salen de la presentación.
-- [ ] **Enlaces al podcast** (Spotify o YouTube) y a la revista Voces Femeninas.
+- [x] Enlaces al podcast (Spotify, YouTube, Apple Podcasts).
+- [ ] Enlace o PDF de la revista Voces Femeninas.
 - [ ] Testimonios de participantes y logos de aliadas u organizaciones clientas.
 - [ ] Dominio y hosting: el sitio es estático y se puede publicar en Netlify, Vercel, GitHub Pages o cualquier hosting.
 
