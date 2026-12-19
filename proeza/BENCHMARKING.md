@@ -83,8 +83,35 @@ Librerías: **GSAP 3.15 + ScrollTrigger** y **Lenis 1.3** (scroll suave), cargad
   - El episodio T1.E13 ("La Proeza del Amor Propio") no está en YouTube.
   - En el feed, el episodio de neurociencia figura como T2.EP4 y en YouTube como T2.EP3. Conviene unificarlo.
 
-## 6. Pendientes para Proeza
+## 6. Datos, fundadora y redes
 
+**«La brecha también se mide» (`#datos`).** Son seis cajas agrupadas en poder político, local, económico y de cuidados. Cada cifra lleva su fuente visible, como hacen Women Deliver y ONU Mujeres. Las barras muestran una línea de paridad al 50 %, para que la distancia se lea sin explicación. Las cifras cuentan desde cero al entrar en pantalla; si la persona pidió menos movimiento, aparecen ya completas.
+
+| Cifra | Fuente |
+|---|---|
+| 35,8 % de escaños parlamentarios; 18 países con leyes de cuotas o paridad | [ONU Mujeres ALC](https://lac.unwomen.org/es/que-hacemos/liderazgo-y-participacion-politica) |
+| 28,7 % de ministras (la mitad en carteras sociales y culturales) | [CEPAL, Observatorio de Igualdad de Género](https://oig.cepal.org/es/indicadores/poder-ejecutivo-porcentaje-mujeres-gabinetes-ministeriales), 2022 |
+| 15,4 % de alcaldesas | CEPAL, Observatorio de Igualdad de Género, 2023 |
+| 1 de cada 10 empresas con gerenta general; 15 % de cargos gerenciales | BID, 2021 |
+| 52,1 % frente a 74,3 % de participación laboral | OIT, Panorama Laboral 2024 |
+| Casi el triple de tiempo en trabajo de cuidados no remunerado | CEPAL y OIT, 2024 |
+
+Conviene revisar las cifras una vez al año. El OIG de CEPAL actualiza sus indicadores con regularidad.
+
+**«Quién está detrás» (`#fundadora`).** El texto se armó solo con datos publicados:
+
+- [La Estrella de Panamá, «Claireth Cantillo: cada reconocimiento es una forma de decir sí se puede»](https://www.laestrella.com.pa/vida-y-cultura/claireth-cantillo-cada-reconocimiento-es-una-forma-de-decir-si-se-puede-KD22301218), 2026.
+- [Forbes Centroamérica, Mujeres Poderosas 2025](https://forbescentroamerica.com/2025/07/02/conoce-el-listado-de-mujeres-poderosas-de-forbes-centroamerica-2025-el-poder-es-de-ellas/).
+
+Las citas son textuales de la entrevista. La sección sigue el patrón de Vital Voices y Girl Up: historia personal, después trayectoria y al final reconocimientos, porque una persona real con nombre genera más confianza que un párrafo institucional.
+
+**Redes:** Instagram, TikTok, LinkedIn, YouTube y Spotify están en el pie de página, como pastillas con ícono.
+
+## 7. Pendientes para Proeza
+
+- [ ] **Foto de Claireth** en buena resolución, con permiso de uso. Reemplaza la flor violeta con «Clai» en `.retrato`.
+- [ ] **LinkedIn personal de Claireth**, para afinar la trayectoria: cargos, fechas y organizaciones.
+- [ ] Confirmar si quiere sumar otros reconocimientos. En la web apareció una mención a «Mujer líder del año 2025» en Nicaragua, pero no se pudo verificar y por eso no está publicada.
 - [ ] **Correo oficial** para el formulario (en `assets/js/main.js`, constante `CORREO_CONTACTO`; ahora es el provisional `hola@proeza.org`). Para recibir los mensajes sin abrir el programa de correo se puede conectar Formspree, Tally o Google Forms.
 - [ ] **Cifras de impacto:** cuántas mujeres formadas, países, episodios, conferencias. Son la prueba social más fuerte de las webs de referencia.
 - [ ] **Logo nuevo:** se reemplaza solo la pastilla `.logo` cuando esté listo.

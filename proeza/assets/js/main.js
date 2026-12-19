@@ -278,5 +278,26 @@
     scrollTrigger: { trigger: ".sumate", start: "top bottom", end: "top 25%", scrub: true }
   });
 
+  /* Datos: las cifras cuentan desde cero y las barras crecen hasta su valor */
+  gsap.utils.toArray(".cifra").forEach(caja => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: caja, start: "top 82%", toggleActions: "play none none none" } });
+    tl.from(caja, { y: 50, opacity: 0, duration: .8, ease: "expo.out" });
+    caja.querySelectorAll("[data-cifra]").forEach(el => {
+      const fin = parseFloat(el.dataset.cifra), dec = +el.dataset.decimales || 0, o = { v: 0 };
+      const fmt = n => n.toLocaleString("es", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      el.textContent = fmt(0);
+      tl.to(o, { v: fin, duration: 1.6, ease: "power3.out", onUpdate: () => { el.textContent = fmt(o.v); } }, "<.15");
+    });
+    const rellenos = caja.querySelectorAll(".barra__relleno");
+    if (rellenos.length) tl.from(rellenos, { scaleX: 0, duration: 1.4, stagger: .15, ease: "power3.out" }, "<");
+    const puntos = caja.querySelectorAll(".puntos li");
+    if (puntos.length) tl.from(puntos, { scale: 0, duration: .5, stagger: .06, ease: "back.out(2)" }, "<.1");
+  });
+
+  /* Fundadora: la flor gira con el scroll y el trayecto entra paso a paso */
+  gsap.fromTo(".retrato__flor", { rotate: -20 }, { rotate: 25, ease: "none", scrollTrigger: { trigger: "[data-retrato]", start: "top bottom", end: "bottom top", scrub: true } });
+  gsap.from(".paso", { y: 60, opacity: 0, duration: .9, stagger: .12, ease: "expo.out", scrollTrigger: { trigger: ".trayecto", start: "top 80%" } });
+  gsap.from("[data-cita-fundadora] p", { y: 40, opacity: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: "[data-cita-fundadora]", start: "top 80%" } });
+
   addEventListener("load", () => ScrollTrigger.refresh());
 })();
